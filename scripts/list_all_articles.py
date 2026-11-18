@@ -1,8 +1,10 @@
 import json
+import sys
 
-with open('scripts/articles_summary.json', 'r', encoding='utf-8') as f:
+sys.stdout.reconfigure(encoding='utf-8')
+
+with open('src/data/articles-data.json', 'r', encoding='utf-8') as f:
     articles = json.load(f)
 
-print(f"Total articles: {len(articles)}")
-for idx, a in enumerate(articles, 1):
-    print(f"{idx:03d} | {a['category']} | {a['slug']} | {a['title']}")
+for i, a in enumerate(articles, 1):
+    print(f"{i:3d}. [{a.get('category')}] {a.get('slug')} | {a.get('title')}")
