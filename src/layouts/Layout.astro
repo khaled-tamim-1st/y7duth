@@ -57,7 +57,7 @@ const articleSchema = article
       "datePublished": article.date,
       "dateModified": article.dateModified || dateModified || article.date,
       "author": {
-        "@type": "Person",
+        "@type": "Organization",
         "name": article.author,
       },
       "publisher": publisherSchema,
