@@ -1,15 +1,16 @@
 ---
 import type { Story } from '@/data/stories';
 import { ArrowLeft } from 'lucide-astro';
-import { optimizeImageUrl, generateImageSrcset } from '@/lib/seo';
+import { optimizeImageUrl, generateImageSrcset, resolveCoverImage } from '@/lib/seo';
 
 interface Props {
   story: Story;
 }
 
 const { story } = Astro.props;
-const optimizedHero = optimizeImageUrl(story.image, 1200);
-const heroSrcset = generateImageSrcset(story.image, [640, 960, 1200, 1600]);
+const cover = resolveCoverImage(story.image);
+const optimizedHero = optimizeImageUrl(cover, 1200);
+const heroSrcset = generateImageSrcset(cover, [640, 960, 1200, 1600]);
 const heroSizes = '(max-width: 1024px) 100vw, 850px';
 ---
 

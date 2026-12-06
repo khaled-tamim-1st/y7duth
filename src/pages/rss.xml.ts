@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getPublishedArticles } from '@/lib/articles';
+import { isValidCoverImage } from '@/lib/seo';
 
 function cdata(str: string): string {
   return `<![CDATA[${(str || '').replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
@@ -43,10 +44,11 @@ export const GET: APIRoute = async (context) => {
         pubDate = new Date().toUTCString();
       }
 
-      const coverUrl = art.coverImage
-        ? art.coverImage.startsWith('http')
-          ? art.coverImage
-          : `${siteUrl}${art.coverImage.startsWith('/') ? '' : '/'}${art.coverImage}`
+      const cover = isValidCoverImage(art.coverImage) ? art.coverImage.trim() : '';
+      const coverUrl = cover
+        ? cover.startsWith('http')
+          ? cover
+          : `${siteUrl}${cover.startsWith('/') ? '' : '/'}${cover}`
         : '';
 
       const enclosureTag = coverUrl ? `\n      <enclosure url="${escapeXml(coverUrl)}" type="image/webp" />` : '';

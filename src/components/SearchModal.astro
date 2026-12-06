@@ -65,6 +65,14 @@ import { Search, X } from 'lucide-astro';
 </div>
 
 <script>
+  // The search index is data, not markup: escape before interpolating into innerHTML.
+  const escapeAttr = (value: unknown) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
   const searchDialog = document.getElementById('search-dialog');
   const searchInput = document.getElementById('search-dialog-input') as HTMLInputElement | null;
   const searchResults = document.getElementById('search-results-list');
@@ -160,12 +168,12 @@ import { Search, X } from 'lucide-astro';
       .map(
         (story: any) => `
         <a
-          href="/story/${story.slug}"
+          href="/story/${encodeURIComponent(String(story.slug ?? ''))}"
           class="flex items-center gap-4 py-3.5 px-3 rounded-lg hover:bg-white/80 transition-all group no-underline text-right"
         >
           <img
-            src="${story.image}"
-            alt="${story.title}"
+            src="${escapeAttr(story.image)}"
+            alt="${escapeAttr(story.title)}"
             width="64"
             height="64"
             class="w-16 h-16 rounded-md object-cover flex-shrink-0 bg-[#d8d1c4]"
@@ -174,15 +182,15 @@ import { Search, X } from 'lucide-astro';
           />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-[11px] text-[#126447] mb-1 font-medium">
-              <span>${story.category}</span>
+              <span>${escapeAttr(story.category)}</span>
               <span class="text-[#c8bda9]">·</span>
-              <span class="text-[#8c8980]">${story.location}</span>
+              <span class="text-[#8c8980]">${escapeAttr(story.location)}</span>
             </div>
             <h4 class="text-[15px] font-semibold text-[#18323c] group-hover:text-[#126447] transition-colors truncate">
-              ${story.title}
+              ${escapeAttr(story.title)}
             </h4>
             <p class="text-[12px] text-[#777b74] truncate mt-0.5">
-              ${story.excerpt}
+              ${escapeAttr(story.excerpt)}
             </p>
           </div>
           <span class="text-[#8c8980] group-hover:text-[#126447] transition-transform group-hover:-translate-x-1 flex-shrink-0">

@@ -6,7 +6,7 @@ import { getDb, articlesTable } from '@/db';
 import { remember } from '@/lib/cache';
 import { eq, or, and, lte, ne, sql } from 'drizzle-orm';
 import { marked } from 'marked';
-import { formatSeoTitle, formatSeoDescription, optimizeImageUrl } from '@/lib/seo';
+import { formatSeoTitle, formatSeoDescription, optimizeImageUrl, resolveCoverImage } from '@/lib/seo';
 import {
   ArrowRight,
   ArrowLeft,
@@ -282,7 +282,7 @@ const seoDescription = story ? formatSeoDescription(story.excerpt) : 'عذرًا
       <figure class="max-w-[1100px] mx-auto px-5 md:px-8 mt-8 md:mt-10">
         <div class="rounded-xl overflow-hidden shadow-md bg-[#d8d1c4] aspect-[16/9] md:aspect-[1.9/1]">
           <img
-            src={optimizeImageUrl(story.image, 1200)}
+            src={optimizeImageUrl(resolveCoverImage(story.image), 1200)}
             alt={story.title}
             width="1100"
             height="580"

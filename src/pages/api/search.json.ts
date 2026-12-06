@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getPublishedArticles } from '@/lib/articles';
 import { remember } from '@/lib/cache';
-import { optimizeImageUrl } from '@/lib/seo';
+import { optimizeImageUrl, resolveCoverImage } from '@/lib/seo';
 
 export const GET: APIRoute = async () => {
   const searchIndex = await remember('api_search_index', 120, async () => {
@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
       author: s.authorName,
       location: s.location || 'الكويت',
       read: s.readTime || '٥ دقائق',
-      image: optimizeImageUrl(s.coverImage, 200),
+      image: optimizeImageUrl(resolveCoverImage(s.coverImage), 200),
     }));
   });
 

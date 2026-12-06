@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getPublishedArticles } from '@/lib/articles';
+import { isValidCoverImage } from '@/lib/seo';
 import { CATEGORIES_CONFIG } from '@/lib/categories';
 
 function escapeXml(unsafe: string): string {
@@ -71,10 +72,11 @@ export const GET: APIRoute = async (context) => {
     const loc = `${siteUrl}/story/${encodeURIComponent(art.slug)}`;
 
     let imageTag = '';
-    if (art.coverImage) {
-      const imgUrl = art.coverImage.startsWith('http')
-        ? art.coverImage
-        : `${siteUrl}${art.coverImage.startsWith('/') ? '' : '/'}${art.coverImage}`;
+    if (isValidCoverImage(art.coverImage)) {
+      const cover = art.coverImage.trim();
+      const imgUrl = cover.startsWith('http')
+        ? cover
+        : `${siteUrl}${cover.startsWith('/') ? '' : '/'}${cover}`;
 
       imageTag = `
     <image:image>

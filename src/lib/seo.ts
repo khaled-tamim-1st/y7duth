@@ -115,6 +115,32 @@ export const CATEGORY_SEO_META: Record<string, { title: string; desc: string }> 
  * Automatically injects Cloudinary transformations for auto-format (AVIF/WebP)
  * and auto-quality compression with optional width resizing.
  */
+/** Cover image used wherever an article has no cover of its own. */
+export const DEFAULT_COVER_IMAGE = '/images/kuwait-souq.jpg';
+
+/**
+ * True only for a cover value that is safe to use in an attribute or a URL: a site-relative
+ * path or an https URL, with no whitespace, quotes, angle brackets or backticks. Anything else
+ * (empty, null, javascript:, a value carrying an injected quote) counts as "no cover".
+ */
+export function isValidCoverImage(url: unknown): url is string {
+  if (typeof url !== 'string') return false;
+  const value = url.trim();
+  if (!value) return false;
+  if (/[\s"'<>`]/.test(value)) return false;
+  if (value.startsWith('//')) return false;
+  return value.startsWith('/') || value.startsWith('https://');
+}
+
+/**
+ * Normalises a cover-image value coming from any source (JSON data, DB row, API payload).
+ * Anything that is not a valid cover resolves to the fallback, so no template can render
+ * <img src=""> and no page can advertise its own URL as og:image.
+ */
+export function resolveCoverImage(url: unknown, fallback: string = DEFAULT_COVER_IMAGE): string {
+  return isValidCoverImage(url) ? url.trim() : fallback;
+}
+
 export function optimizeImageUrl(url: string, width?: number): string {
   if (!url || typeof url !== 'string') return url;
   if (!url.includes('res.cloudinary.com')) return url;
