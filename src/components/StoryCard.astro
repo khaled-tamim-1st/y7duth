@@ -1,6 +1,6 @@
 ---
 import type { Story } from '@/data/stories';
-import { optimizeImageUrl, generateImageSrcset } from '@/lib/seo';
+import { optimizeImageUrl, generateImageSrcset, resolveCoverImage } from '@/lib/seo';
 
 interface Props {
   story: Story;
@@ -8,8 +8,9 @@ interface Props {
 }
 
 const { story, compact = false } = Astro.props;
-const optimizedImg = optimizeImageUrl(story.image, compact ? 200 : 600);
-const imageSrcset = generateImageSrcset(story.image, compact ? [100, 200] : [360, 600, 900]);
+const cover = resolveCoverImage(story.image);
+const optimizedImg = optimizeImageUrl(cover, compact ? 200 : 600);
+const imageSrcset = generateImageSrcset(cover, compact ? [100, 200] : [360, 600, 900]);
 const imageSizes = compact ? '96px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px';
 ---
 
