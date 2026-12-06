@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import SearchModal from '@/components/SearchModal.astro';
+import { resolveCoverImage } from '@/lib/seo';
 
 interface Props {
   title?: string;
@@ -26,6 +27,12 @@ const {
   breadcrumbs,
   article,
 } = Astro.props;
+
+const ogImage = resolveCoverImage(image);
+
+// JSON-LD is injected into a <script> block: escape "<" so a value containing "</script>"
+// (an article title, a breadcrumb label) cannot close the tag early.
+const jsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 const cleanPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, '') : '/';
 const canonicalURL = new URL(cleanPath, Astro.site || 'https://y7duth.online');
@@ -53,7 +60,7 @@ const articleSchema = article
       },
       "headline": title,
       "description": description,
-      "image": [new URL(image, canonicalURL).toString()],
+      "image": [new URL(ogImage, canonicalURL).toString()],
       "datePublished": article.date,
       "dateModified": article.dateModified || dateModified || article.date,
       "author": {
@@ -121,7 +128,7 @@ const breadcrumbSchema =
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, canonicalURL)} />
+    <meta property="og:image" content={new URL(ogImage, canonicalURL)} />
     <meta property="og:site_name" content="يحدث في الكويت" />
     <meta property="og:locale" content="ar_KW" />
     {article && (
@@ -138,7 +145,7 @@ const breadcrumbSchema =
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, canonicalURL)} />
+    <meta name="twitter:image" content={new URL(ogImage, canonicalURL)} />
 
     <!-- Resource Hints & CDN Preconnect -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
@@ -152,13 +159,13 @@ const breadcrumbSchema =
 
     <!-- JSON-LD Structured Data (Entity SEO Architecture) -->
     {articleSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+      <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
     )}
     {websiteSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+      <script type="application/ld+json" set:html={jsonLd(websiteSchema)} />
     )}
     {breadcrumbSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+      <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
     )}
   </head>
   <body class="bg-[#f4f0e7] text-[#18323c] grain min-h-screen flex flex-col antialiased">
