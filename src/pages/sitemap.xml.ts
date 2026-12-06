@@ -49,6 +49,15 @@ export const GET: APIRoute = async (context) => {
   </url>`);
   }
 
+  // 2b. Standing pages (about, methodology, sources)
+  for (const page of ['/about', '/methodology', '/sources']) {
+    urls.push(`  <url>
+    <loc>${escapeXml(`${siteUrl}${page}`)}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>`);
+  }
+
   // 3. Article Pages with Google Image Sitemap Extension
   for (const art of articles) {
     const lastmodDate = art.publishedAt || art.createdAt || new Date().toISOString();

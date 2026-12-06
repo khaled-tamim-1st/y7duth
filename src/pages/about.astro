@@ -1,0 +1,87 @@
+---
+export const prerender = false;
+import Layout from '@/layouts/Layout.astro';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+);
+
+const breadcrumbs = [
+  { name: 'الرئيسية', url: '/' },
+  { name: 'عن المجلة', url: '/about' },
+];
+---
+
+<Layout
+  title="عن «يحدث» — مجلة كويتية للتاريخ والتراث"
+  description="«يحدث» مجلة كويتية للتاريخ والتراث: من نكتب عنه، وكيف نتحقق، وسياسة التصحيح، وطريقة التواصل."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="max-w-[820px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <div class="mb-8 border-b border-[#d9d1c2] pb-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-[13px] font-medium text-[#647170] hover:text-[#126447] mb-6 transition-colors"
+      >
+        <span>← الصفحة الرئيسية</span>
+      </a>
+      <h1 class="text-[34px] md:text-[46px] font-bold text-[#18323c] leading-tight">
+        عن «يحدث»
+      </h1>
+      <p class="text-[16px] text-[#637172] mt-3 leading-[1.9]">
+        مجلة كويتية للتاريخ والتراث
+      </p>
+    </div>
+
+    <div class="space-y-6 text-[17px] leading-[2] text-[#2b3a3f]">
+      <p>
+        «يحدث» مجلة كويتية للتاريخ والتراث. نكتب عن الكويت: سوالف البحر والغوص، أهل الديرة وأسواقها،
+        الفريج وبيوته، سفرة الديرة وأطباقها، وألبوم الذاكرة من الصور القديمة.
+      </p>
+      <p>
+        نكتب عن تاريخ الكويت وتراثها، ونفرّق بين ما وقع فعلاً وما يُروى في الحكايات، ونحاول أن نذكر
+        من قالها. معظم المقالات تنتهي بقسم اسمه «ما لا نجزم به»، يوضّح ما لم نستطع تأكيده. نعتقد أن
+        القارئ يستحق أن يعرف الفرق بين المعلومة الموثقة والرواية المتداولة.
+      </p>
+
+      <h2 class="text-[24px] md:text-[28px] font-bold text-[#18323c] pt-4">كيف نعمل</h2>
+      <p>
+        المحتوى يكتبه فريق التحرير، وكل مقال يمر بمراجعة تحقق قبل النشر: تُقرأ المصادر، ويُطابَق كل
+        اقتباس بنصه، وتُحذف أي جملة لا يثبتها مصدر. لا ننشر مقالاً بمصدر واحد مجهول.
+      </p>
+      <p>
+        المسودات الأولى تُكتب بمساعدة أدوات ذكاء اصطناعي، ولا تُنشر قبل قراءة مصادرها ومراجعة جملة
+        بجملة؛ التفصيل في
+        <a href="/methodology" class="text-[#126447] font-semibold underline underline-offset-4">منهجية التحرير</a>.
+      </p>
+
+      <h2 class="text-[24px] md:text-[28px] font-bold text-[#18323c] pt-4">سياسة التصحيح</h2>
+      <p>
+        إذا وقع خطأ في مقال، نصحّحه في مكانه، ونضيف في آخر المقال سطراً بتاريخ التصحيح وما تغيّر.
+        لا نحذف الخطأ بصمت.
+      </p>
+
+      <h2 class="text-[24px] md:text-[28px] font-bold text-[#18323c] pt-4">الصور</h2>
+      <p>
+        نذكر مصدر الصورة وترخيصها في المقال كلما أمكن، وأي صورة مرسومة بأداة نعلّم عليها أنها رسم
+        توضيحي. أغلفة المقالات القديمة قيد التوثيق.
+      </p>
+
+      <div class="mt-10 p-6 md:p-8 rounded-2xl border border-[#d9d1c2] bg-[#f4f0e7]">
+        <h2 class="text-[20px] font-bold text-[#18323c] mb-2">التواصل</h2>
+        <p class="text-[15px] leading-[1.9] text-[#4b5a5d]">
+          للتصحيح أو الملاحظات أو الاقتباس:
+          <a
+            href="mailto:info@y7duth.online"
+            class="text-[#126447] font-semibold underline underline-offset-4 decoration-[#126447]/40"
+          >info@y7duth.online</a>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-[14px] font-semibold">
+          <a href="/methodology" class="text-[#126447] hover:underline">منهجية التحرير</a>
+          <a href="/sources" class="text-[#126447] hover:underline">المصادر التي نبني عليها</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

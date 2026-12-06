@@ -1,0 +1,96 @@
+---
+export const prerender = false;
+import Layout from '@/layouts/Layout.astro';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+);
+
+const breadcrumbs = [
+  { name: 'الرئيسية', url: '/' },
+  { name: 'منهجية التحرير', url: '/methodology' },
+];
+
+const rules = [
+  {
+    title: 'من أين تأتي المواضيع',
+    body: 'من أسئلة الناس الفعلية عن الكويت، لا من قوائم مواضيع جاهزة. ننظر في ما يبحث عنه الناس فعلاً، ثم نبحث عن مصدر يجيب.',
+  },
+  {
+    title: 'المصادر',
+    body: 'نعتمد على كتب التاريخ الكويتي، الأرشيفات المصوّرة، الصحف القديمة، المقابلات المنشورة، والجهات الرسمية. كل مصدر يُذكر باسمه وتاريخه، مع رابط إن وُجد. لا نستخدم موقعاً مجهولاً كمصدر وحيد لفكرة تاريخية.',
+  },
+  {
+    title: 'الروايات المتضاربة',
+    body: 'عندما تختلف الروايات نعرضها جنباً إلى جنب: «فلان يقول كذا، وفلان يقول كذا»، ثم نوضّح أيّها عليه دليل أقوى. لا نختار رواية لأنها الأشهر.',
+  },
+  {
+    title: 'ما لا نجزم به',
+    body: 'معظم المقالات تنتهي بقسم صريح يبيّن ما لم نتأكد منه، وما هو ترجيح لا أكثر.',
+  },
+  {
+    title: 'المراجعة قبل النشر',
+    body: 'كل مقال يمر بمراجعة تحقق: تُقرأ المصادر كاملة، ويُطابَق كل اقتباس بنصه، وتُحذف الجملة التي لا يثبتها مصدر بدل أن تُخفَّف. وإذا ظهر خطأ بعد النشر، يُصحّح ويُوثّق التصحيح.',
+  },
+  {
+    title: 'الأدوات',
+    body: 'المسودات الأولى تُكتب بمساعدة أدوات ذكاء اصطناعي. هذه المسودات لا تُنشر كما هي: تُقرأ مصادرها، وتُراجع جملة بجملة، وتُحذف منها كل معلومة لا يثبتها مصدر مسمّى. المسؤولية عن المنشور النهائي على فريق التحرير.',
+  },
+  {
+    title: 'الأسلوب',
+    body: 'جمل قصيرة، بلا مبالغة، وبلا وصف مشهدي لم يحدث. لا نكتب ما لم يقله مصدر.',
+  },
+];
+---
+
+<Layout
+  title="منهجية التحرير — يحدث"
+  description="كيف نكتب في «يحدث»: من أين تأتي المواضيع، وكيف نتعامل مع المصادر والروايات المتضاربة، وكيف نراجع قبل النشر."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="max-w-[820px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <div class="mb-8 border-b border-[#d9d1c2] pb-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-[13px] font-medium text-[#647170] hover:text-[#126447] mb-6 transition-colors"
+      >
+        <span>← الصفحة الرئيسية</span>
+      </a>
+      <h1 class="text-[34px] md:text-[46px] font-bold text-[#18323c] leading-tight">
+        كيف نكتب في «يحدث»
+      </h1>
+      <p class="text-[16px] text-[#637172] mt-3 leading-[1.9]">
+        سبع قواعد نلتزم بها قبل أن يُنشر أي مقال.
+      </p>
+    </div>
+
+    <ol class="space-y-7">
+      {rules.map((rule, i) => (
+        <li class="flex gap-4">
+          <span class="shrink-0 w-9 h-9 rounded-full bg-[#126447] text-white grid place-items-center text-[14px] font-bold">
+            {i + 1}
+          </span>
+          <div>
+            <h2 class="text-[21px] md:text-[23px] font-bold text-[#18323c] mb-1.5">{rule.title}</h2>
+            <p class="text-[16px] leading-[2] text-[#2b3a3f]">{rule.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-12 p-6 md:p-8 rounded-2xl border border-[#d9d1c2] bg-[#f4f0e7]">
+      <h2 class="text-[20px] font-bold text-[#18323c] mb-2">للتصحيح أو الملاحظات</h2>
+      <p class="text-[15px] leading-[1.9] text-[#4b5a5d]">
+        <a
+          href="mailto:info@y7duth.online"
+          class="text-[#126447] font-semibold underline underline-offset-4 decoration-[#126447]/40"
+        >info@y7duth.online</a>
+      </p>
+      <div class="mt-4 flex flex-wrap gap-4 text-[14px] font-semibold">
+        <a href="/about" class="text-[#126447] hover:underline">عن المجلة</a>
+        <a href="/sources" class="text-[#126447] hover:underline">المصادر التي نبني عليها</a>
+      </div>
+    </div>
+  </article>
+</Layout>

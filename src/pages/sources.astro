@@ -1,0 +1,122 @@
+---
+export const prerender = false;
+import Layout from '@/layouts/Layout.astro';
+import articlesData from '@/data/articles-data.json';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+);
+
+const breadcrumbs = [
+  { name: 'الرئيسية', url: '/' },
+  { name: 'المصادر', url: '/sources' },
+];
+
+type Article = { slug: string; title: string; content?: string };
+const articles = articlesData as unknown as Article[];
+
+const EXCLUDED_HOSTS = ['commons.wikimedia.org', 'creativecommons.org'];
+const linkPattern = /\[([^\]]+)\]\((https?:\/\/[^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)/g;
+const byUrl = new Map<string, { url: string; label: string; articles: string[] }>();
+
+for (const article of articles) {
+  const content = article.content || '';
+  linkPattern.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = linkPattern.exec(content)) !== null) {
+    const label = match[1].trim();
+    const url = match[2].trim();
+    if (EXCLUDED_HOSTS.some((host) => url.includes(host))) continue;
+    const existing = byUrl.get(url);
+    if (existing) {
+      if (!existing.articles.includes(article.title)) existing.articles.push(article.title);
+    } else {
+      byUrl.set(url, { url, label, articles: [article.title] });
+    }
+  }
+}
+
+const sources = Array.from(byUrl.values()).sort((a, b) => b.articles.length - a.articles.length);
+
+const byDomain = new Map<string, typeof sources>();
+for (const source of sources) {
+  let domain = '';
+  try {
+    domain = new URL(source.url).hostname.replace(/^www\./, '');
+  } catch {
+    domain = 'مصادر أخرى';
+  }
+  const list = byDomain.get(domain);
+  if (list) list.push(source);
+  else byDomain.set(domain, [source]);
+}
+
+const domainGroups = Array.from(byDomain.entries()).sort((a, b) => b[1].length - a[1].length);
+---
+
+<Layout
+  title="المصادر التي نبني عليها — يحدث"
+  description="قائمة المراجع التي استُخدمت في مقالات «يحدث»: كتب وأرشيفات وصحف وجهات رسمية، مع روابطها."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="max-w-[900px] mx-auto px-5 md:px-10 py-10 md:py-14">
+    <div class="mb-8 border-b border-[#d9d1c2] pb-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-[13px] font-medium text-[#647170] hover:text-[#126447] mb-6 transition-colors"
+      >
+        <span>← الصفحة الرئيسية</span>
+      </a>
+      <h1 class="text-[34px] md:text-[46px] font-bold text-[#18323c] leading-tight">
+        المصادر التي نبني عليها
+      </h1>
+      <p class="text-[16px] text-[#637172] mt-3 leading-[1.9]">
+        كل مرجع هنا مذكور فعلاً داخل مقال منشور، وليس قائمة منمّقة. العدد الحالي: {sources.length} مرجعاً،
+        على {domainGroups.length} جهة.
+      </p>
+    </div>
+
+    <div class="space-y-9">
+      {domainGroups.map(([domain, items]) => (
+        <section>
+          <h2 class="text-[19px] font-bold text-[#18323c] mb-3 pb-2 border-b border-[#e5ddd0]">
+            {domain}
+          </h2>
+          <ul class="space-y-3">
+            {items.map((item) => (
+              <li class="text-[15px] leading-[1.9]">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  class="text-[#126447] font-semibold hover:underline break-words"
+                >
+                  {item.label}
+                </a>
+                <p class="text-[13px] text-[#7b8683] mt-0.5">
+                  مستخدم في: {item.articles.slice(0, 3).join('، ')}
+                  {item.articles.length > 3 ? ` و${item.articles.length - 3} مقالاً آخر` : ''}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-12 p-6 md:p-8 rounded-2xl border border-[#d9d1c2] bg-[#f4f0e7]">
+      <p class="text-[15px] leading-[1.9] text-[#4b5a5d]">
+        وجدت خطأ في مصدر أو في نسبته؟ راسلنا على
+        <a
+          href="mailto:info@y7duth.online"
+          class="text-[#126447] font-semibold underline underline-offset-4 decoration-[#126447]/40 mx-1"
+        >info@y7duth.online</a>
+      </p>
+      <div class="mt-4 flex flex-wrap gap-4 text-[14px] font-semibold">
+        <a href="/about" class="text-[#126447] hover:underline">عن المجلة</a>
+        <a href="/methodology" class="text-[#126447] hover:underline">منهجية التحرير</a>
+      </div>
+    </div>
+  </article>
+</Layout>
