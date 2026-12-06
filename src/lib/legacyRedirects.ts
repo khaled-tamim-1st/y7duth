@@ -47,9 +47,9 @@ export const explicitLegacySlugs: Record<string, string> = {
   'al-attar': 'souq-al-safafir-coppersmiths-dallah-kuwait',
   'al-halwani': 'rahash-kuwaiti-halwa-tamr-traditional',
   'al-hammal': 'al-kandari-water-carrier-kuwait-alleys',
-  'al-khabbaza': 'al-kandari-water-carrier-kuwait-alleys',
+  'al-khabbaza': '/category/ahl-al-deera',
   'al-kundari': 'al-kandari-water-carrier-kuwait-alleys',
-  'al-nakhkhal': 'sanat-al-taffaha-1912-pearl-diving-fleet',
+  'al-nakhkhal': '/category/ahl-al-deera',
   'al-nokhatha-al-kuwaiti': 'nahham-pearl-diving-sea-songs-kuwait',
   'al-qahwaji': 'qahwa-arabiya-kuwaitiya-dallah-finjan',
   'al-qallaf': 'qalafah-wooden-shipbuilding-dhow-kuwait',
@@ -60,13 +60,13 @@ export const explicitLegacySlugs: Record<string, string> = {
   // fil-freej
   'al-fardha-al-qadeema': 'fardha-naqat-shamlan-historic-harbour-kuwait',
   'al-freej-al-kuwaiti': 'freej-al-shuyoukh-jibla-historic-kuwait',
-  'jown-al-kuwait': 'samak-suboor-mashwi-meefa-kuwait',
+  'jown-al-kuwait': 'qalafah-wooden-shipbuilding-dhow-kuwait',
   'maqahi-al-firjan': 'bu-nashi-historic-cafe-1780-kuwait',
   'sahel-al-shuwaikh': 'fardha-naqat-shamlan-historic-harbour-kuwait',
   'souq-al-gharballi': 'souq-al-gharabally-mubarakiya-covered-market',
   'souq-al-khudar': 'mubarakiya-safat-vintage-black-white-kuwait',
   'souq-al-mubarakiya': 'mubarakiya-safat-vintage-black-white-kuwait',
-  'souq-al-samak': 'mutabbaq-zubaidi-kuwaiti-classic-fish',
+  'souq-al-samak': '/category/fil-freej',
   'souq-al-tamar': 'rahash-kuwaiti-halwa-tamr-traditional',
 
   // sawalef
@@ -74,13 +74,13 @@ export const explicitLegacySlugs: Record<string, string> = {
   'ahazij-al-bahar': 'nahham-pearl-diving-sea-songs-kuwait',
   'al-diwaniya': 'traditional-kuwaiti-diwaniya-majlis',
   'al-girgian-wal-gabga': 'gergaan-children-bags-lanterns-kuwait',
-  'al-nakhla': 'qasr-al-ahmar-red-fort-jahra-kuwait',
-  'al-seif-wal-bahar': 'samak-maid-mashwi-seif-kuwait',
+  'al-nakhla': '/category/swalef-w-turath',
+  'al-seif-wal-bahar': '/category/swalef-w-turath',
   'amthal-al-taam': 'mathal-man-saam-saam-wa-fatar-ala-basala',
   'layali-al-matar': 'sanat-al-haddama-1934-flood-relief-kuwait',
   'mawsem-al-ghaws': 'sanat-al-taffaha-1912-pearl-diving-fleet',
   'ramadan-zaman': 'luqaimat-sobb-al-qafsha-ramadan-kuwait',
-  'taqalid-al-nifas': 'marqoqah-qabbout-kuwaiti-traditional-stew',
+  'taqalid-al-nifas': '/category/swalef-w-turath',
   'tijarat-al-tawabel': 'bizar-kuwaiti-spices-loomi-sahari',
 
   // sofra & sofrat-aldeira
@@ -153,7 +153,10 @@ export function resolveLegacyRedirect(pathname: string): string | null {
       return `/story/${canonical}`;
     }
     if (explicitLegacySlugs[first]) {
-      return `/story/${explicitLegacySlugs[first]}`;
+      const explicitFirst = explicitLegacySlugs[first];
+      return explicitFirst.startsWith('/category/') || explicitFirst.startsWith('/story/')
+        ? explicitFirst
+        : `/story/${explicitFirst}`;
     }
     return null;
   }
@@ -165,7 +168,10 @@ export function resolveLegacyRedirect(pathname: string): string | null {
 
     // 1. Check explicit legacy slugs dictionary
     if (explicitLegacySlugs[rawSlug]) {
-      return `/story/${explicitLegacySlugs[rawSlug]}`;
+      const explicitSlug = explicitLegacySlugs[rawSlug];
+      return explicitSlug.startsWith('/category/') || explicitSlug.startsWith('/story/')
+        ? explicitSlug
+        : `/story/${explicitSlug}`;
     }
 
     // 2. Check exact slug or old_slug match across all 100 articles
