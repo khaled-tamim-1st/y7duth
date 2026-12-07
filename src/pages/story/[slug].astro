@@ -69,6 +69,8 @@ const cachedStoryPayload = await remember(`story_${artLookup.slug}`, 120, async 
       read: art.readTime || '٥ دقائق',
       image: art.coverImage,
       location: art.location || 'الكويت',
+      caption: art.caption || '',
+      credit: art.credit || '',
     };
 
     // Strip duplicate H1 markdown header at start of content and convert any other # to ##
@@ -292,8 +294,8 @@ const seoDescription = story ? formatSeoDescription(story.excerpt) : 'عذرًا
           />
         </div>
         <figcaption class="text-[12px] text-[#88867e] mt-2.5 px-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <span>{story.location} — من دفتر «يحدث في الكويت»</span>
-          <span>صورة توضيحية</span>
+          <span>{story.caption || `${story.location} — من دفتر «يحدث في الكويت»`}</span>
+          <span>{story.credit || 'صورة توضيحية'}</span>
         </figcaption>
       </figure>
 

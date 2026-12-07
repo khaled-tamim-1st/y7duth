@@ -11,6 +11,8 @@ export const articlesTable = pgTable('articles', {
   authorName: varchar('author_name', { length: 150 }).notNull(),
   authorRole: varchar('author_role', { length: 150 }),
   coverImage: varchar('cover_image', { length: 500 }).notNull(),
+  caption: varchar('caption', { length: 300 }),
+  credit: varchar('credit', { length: 300 }),
   status: varchar('status', { length: 20 }).default('draft').notNull(), // 'draft' | 'scheduled' | 'published'
   scheduledFor: timestamp('scheduled_for', { withTimezone: true }),
   publishedAt: timestamp('published_at', { withTimezone: true }),
