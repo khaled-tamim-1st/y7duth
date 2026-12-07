@@ -14,6 +14,8 @@ export interface ArticleItem {
   authorName: string;
   authorRole: string;
   coverImage: string;
+  caption?: string;
+  credit?: string;
   status: string;
   publishedAt: string | null;
   createdAt: string;
@@ -34,6 +36,8 @@ export const fallbackArticles: ArticleItem[] = (articlesData as any[]).map((a) =
   authorName: String(a.author_name || a.authorName || 'فريق التحرير'),
   authorRole: String(a.author_role || a.authorRole || ''),
   coverImage: String(a.cover_image || a.coverImage || ''),
+  caption: a.caption ? String(a.caption) : undefined,
+  credit: a.credit ? String(a.credit) : undefined,
   status: String(a.status || 'published'),
   publishedAt: a.published_at || a.publishedAt || a.created_at || a.createdAt || null,
   createdAt: String(a.created_at || a.createdAt || new Date().toISOString()),
@@ -63,6 +67,8 @@ export async function getPublishedArticles(): Promise<ArticleItem[]> {
           authorName: articlesTable.authorName,
           authorRole: articlesTable.authorRole,
           coverImage: articlesTable.coverImage,
+          caption: articlesTable.caption,
+          credit: articlesTable.credit,
           isFeatured: articlesTable.isFeatured,
           readTime: articlesTable.readTime,
           status: articlesTable.status,
@@ -93,6 +99,8 @@ export async function getPublishedArticles(): Promise<ArticleItem[]> {
           authorName: String(r.authorName || 'فريق التحرير'),
           authorRole: String(r.authorRole || ''),
           coverImage: String(r.coverImage || ''),
+          caption: r.caption ? String(r.caption) : undefined,
+          credit: r.credit ? String(r.credit) : undefined,
           status: String(r.status || 'published'),
           publishedAt: r.publishedAt ? new Date(r.publishedAt).toISOString() : null,
           createdAt: String(r.createdAt || new Date().toISOString()),
@@ -149,6 +157,8 @@ export async function getArticleBySlug(slug: string): Promise<ArticleItem | null
           authorName: String(r.authorName || 'فريق التحرير'),
           authorRole: String(r.authorRole || ''),
           coverImage: String(r.coverImage || ''),
+          caption: r.caption ? String(r.caption) : undefined,
+          credit: r.credit ? String(r.credit) : undefined,
           status: String(r.status || 'published'),
           publishedAt: r.publishedAt ? new Date(r.publishedAt).toISOString() : null,
           createdAt: String(r.createdAt || new Date().toISOString()),
