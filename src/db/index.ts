@@ -38,6 +38,10 @@ async function initLocalSchema(pg: PGlite) {
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       );
 
+      -- Additive, nullable caption/credit columns (safe on existing databases)
+      ALTER TABLE articles ADD COLUMN IF NOT EXISTS caption VARCHAR(300);
+      ALTER TABLE articles ADD COLUMN IF NOT EXISTS credit VARCHAR(300);
+
       CREATE TABLE IF NOT EXISTS subscribers (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         email VARCHAR(255) UNIQUE NOT NULL,
